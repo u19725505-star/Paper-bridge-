@@ -7,15 +7,17 @@
 
 <p align="center">
   <a href="https://paper-bridge-wrfo.onrender.com"><img src="https://img.shields.io/website?url=https%3A%2F%2Fpaper-bridge-wrfo.onrender.com&label=Live%20application" alt="Live application status"></a>
-  <img src="https://img.shields.io/badge/Runtime-Node.js%2018%2B-339933?logo=node.js&logoColor=white" alt="Node.js 18 or later">
-  <img src="https://img.shields.io/badge/Frontend-Vanilla%20JavaScript-F7DF1E?logo=javascript&logoColor=222" alt="Vanilla JavaScript">
-  <img src="https://img.shields.io/badge/AI-Google%20Gemini-4285F4?logo=google&logoColor=white" alt="Google Gemini">
-  <img src="https://img.shields.io/badge/Deployment-Render-46E3B7?logo=render&logoColor=111" alt="Deployed on Render">
+  <a href="https://nodejs.org/en"><img src="https://img.shields.io/badge/Runtime-Node.js%2018%2B-339933?logo=node.js&logoColor=white" alt="Node.js 18 or later"></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/Frontend-Vanilla%20JavaScript-F7DF1E?logo=javascript&logoColor=222" alt="Vanilla JavaScript"></a>
+  <a href="https://ai.google.dev/gemini-api/docs"><img src="https://img.shields.io/badge/AI-Google%20Gemini-4285F4?logo=google&logoColor=white" alt="Google Gemini"></a>
+  <a href="https://render.com/docs"><img src="https://img.shields.io/badge/Deployment-Render-46E3B7?logo=render&logoColor=111" alt="Render deployment documentation"></a>
   <a href="https://github.com/u19725505-star/Paper-bridge-"><img src="https://img.shields.io/badge/Source-GitHub-181717?logo=github" alt="GitHub source repository"></a>
 </p>
 
 <p align="center">
   <a href="https://paper-bridge-wrfo.onrender.com"><strong>Launch PaperBridge →</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#judge-walkthrough">Judge walkthrough</a>
   &nbsp;·&nbsp;
   <a href="#architecture">Architecture</a>
   &nbsp;·&nbsp;
@@ -39,6 +41,22 @@ The application uses Google's Gemini multimodal API to interpret the submitted d
 - **Escalation indicator** — a flag advising the user to seek qualified assistance when the letter concerns a potentially high-impact matter or uncertainty remains.
 
 PaperBridge is an informational accessibility aid. It does not determine legal rights, replace a caseworker, or provide legal advice.
+
+## Judge walkthrough
+
+Use the [live PaperBridge application](https://paper-bridge-wrfo.onrender.com) to review the end-to-end user experience. The built-in demonstration mode is the recommended starting point because it presents a sample result without requiring an API request or uploading a real document.
+
+1. **Open the deployed application.** Select **Launch PaperBridge** above and wait for the interface to load.
+2. **Inspect the bilingual experience.** Switch between English and Arabic. Confirm that the interface changes language and that Arabic content uses right-to-left layout.
+3. **Run the demonstration.** Activate the built-in demo/sample interaction. Review the generated example rather than submitting a real person's correspondence.
+4. **Evaluate the result structure.** Inspect the plain-language summary, extracted action items, deadline, evidence excerpts, and escalation guidance. Compare the evidence excerpts with the sample context where available.
+5. **Review assistive features.** Try the read-aloud control and the calendar reminder export when a deadline is present. These use browser-native speech synthesis and a locally generated iCalendar file.
+6. **Inspect responsive and motion behavior.** Review the interface at a narrow viewport and, where possible, with the operating system's reduced-motion preference enabled.
+7. **Review the implementation.** Follow the architecture diagram and component map below to trace browser-side image preparation, the Node.js API boundary, and the Gemini integration.
+
+**Evaluation focus:** bilingual accessibility, document-image intake, separation of client and server responsibilities, constrained structured model output, evidence-oriented presentation, and practical assistive features.
+
+**Safety note for evaluation:** use the built-in demonstration. Do not submit real immigration, identity, medical, financial, or other sensitive personal documents to the public demo.
 
 ## Product capabilities
 

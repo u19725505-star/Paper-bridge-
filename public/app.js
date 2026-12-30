@@ -36,6 +36,7 @@ $("lang").onclick = () => {
 
 function list(id, items) {
   $(id).replaceChildren(...(items || []).map(text => {
+    const li = document.createElement("li");
     const bdi = document.createElement("bdi");
     bdi.textContent = text;
     li.append(bdi);

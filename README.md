@@ -1,4 +1,3 @@
-# Paper-bridge-
 # PaperBridge
 Helps Syrian refugees understand official letters in Arabic or English.
 

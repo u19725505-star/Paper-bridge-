@@ -48,7 +48,10 @@ function show(data) {
   $("summary").textContent = data.summary;
   list("actions", data.actions);
   list("evidence", data.evidence);
-  $("deadline").textContent = date ? T[lang].due + date : "";
+  $("deadline").textContent = date
+    ? T[lang].due + new Date(date + "T12:00:00").toLocaleDateString(
+        lang === "ar" ? "ar-SY-u-nu-latn" : "en-US", { dateStyle: "long" })
+    : "";
   $("cal").hidden = !date;
   $("help").hidden = !data.getHelp;
   $("result").hidden = false;

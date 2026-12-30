@@ -15,8 +15,12 @@
 </p>
 
 <p align="center">
-  <a href="https://paper-bridge-wrfo.onrender.com"><strong>Launch PaperBridge →</strong></a>
-  &nbsp;·&nbsp;
+  <a href="https://paper-bridge-wrfo.onrender.com/" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/🚀_Launch_PaperBridge-Open_Live_Application-16A085?style=for-the-badge&amp;logo=render&amp;logoColor=white" alt="Launch PaperBridge — Open Live Application">
+  </a>
+</p>
+
+<p align="center">
   <a href="#judge-walkthrough">Judge walkthrough</a>
   &nbsp;·&nbsp;
   <a href="#architecture">Architecture</a>

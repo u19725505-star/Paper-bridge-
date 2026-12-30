@@ -38,6 +38,7 @@ function list(id, items) {
   $(id).replaceChildren(...(items || []).map(text => {
     const li = document.createElement("li");
     li.textContent = text;
+    li.dir = "auto";
     return li;
   }));
 }

@@ -1,12 +1,16 @@
 # PaperBridge
 Helps Syrian refugees understand official letters in Arabic or English.
 
+**Live demo:** https://paper-bridge-wrfo.onrender.com
+(free hosting, so the first visit can take up to a minute)
+
 ## Run
-    ANTHROPIC_API_KEY=your_key npm start
+    GEMINI_API_KEY=your_key npm start
 
 ## Deploy on Render
 New Web Service, connect this repo, start command `npm start`,
-add ANTHROPIC_API_KEY as an environment variable.
+add GEMINI_API_KEY as an environment variable.
 
 ## Limits
-AI output can be wrong. Not legal advice. Use made-up letters in demos.
+Demo only: use made-up letters. The free Gemini tier may use and
+human-review uploads. AI output can be wrong. Not legal advice.

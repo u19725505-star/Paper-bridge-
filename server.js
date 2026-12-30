@@ -31,27 +31,29 @@ function send(res, code, body, type = "application/json") {
 }
 
 async function explain(image, lang) {
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "x-api-key": process.env.ANTHROPIC_API_KEY,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model: process.env.MODEL || "claude-sonnet-5-6",
-      max_tokens: 4000,
-      system: PROMPT(lang),
-      messages: [{ role: "user", content: [
-        { type: "image", source: { type: "base64", media_type: "image/jpeg", data: image } },
-        { type: "text", text: "Explain this letter." },
-      ] }],
-    }),
-  });
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+  const r = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+    {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-goog-api-key": process.env.GEMINI_API_KEY,
+      },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: PROMPT(lang) }] },
+        contents: [{ role: "user", parts: [
+          { inlineData: { mimeType: "image/jpeg", data: image } },
+          { text: "Explain this letter." },
+        ] }],
+        generationConfig: { responseMimeType: "application/json", maxOutputTokens: 4000 },
+      }),
+    }
+  );
   if (!r.ok) throw new Error("API " + r.status);
   const data = await r.json();
-  const text = data.content.map(c => c.text || "").join("");
-  return JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+  const text = data.candidates[0].content.parts.map(p => p.text || "").join("");
+  return JSON.parse(text);
 }
 
 http.createServer((req, res) => {
